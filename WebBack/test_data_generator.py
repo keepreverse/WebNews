@@ -74,10 +74,10 @@ class TestDataGenerator:
                     self.generated_data["publishers"].append(user_id)
                 existing.add((login.lower(), nick.lower()))
                 self.stats["users_success"] += 1
-                log(f"+ Пользователь: login='{login}', nick='{nick}', role='{role}'")
+                # log(f"+ Пользователь: login='{login}', nick='{nick}', role='{role}'")
             except Exception as e:
                 self.stats["users_fail"] += 1
-                log(f"! Ошибка создания пользователя ({login}): {e}")
+                # log(f"! Ошибка создания пользователя ({login}): {e}")
 
     def generate_categories(self, count: int = 5):
         existing = set(c["name"].lower() for c in self.db.category_get_all())
@@ -91,10 +91,10 @@ class TestDataGenerator:
                 self.generated_data["categories"].append(category_id)
                 existing.add(name.lower())
                 self.stats["categories_success"] += 1
-                log(f"+ Категория: name='{name}'")
+                # log(f"+ Категория: name='{name}'")
             except Exception as e:
                 self.stats["categories_fail"] += 1
-                log(f"! Ошибка создания категории ({name}): {e}")
+                # log(f"! Ошибка создания категории ({name}): {e}")
 
     def generate_news(self, count: int = 20):
         if not self.generated_data["users"]:
@@ -146,10 +146,10 @@ class TestDataGenerator:
                     publish_date, delete_date, archive_date, news_data["categoryID"]
                 ))
                 self.stats["news_success"] += 1
-                log(f"+ Новость: '{news_data['title']}' (status={status}, publisher_id={publisher_id}, moderated_by={moderated_by_id})")
+                # log(f"+ Новость: '{news_data['title']}' (status={status}, publisher_id={publisher_id}, moderated_by={moderated_by_id})")
             except Exception as e:
                 self.stats["news_fail"] += 1
-                log(f"! Ошибка создания новости ('{news_data['title']}'): {e}")
+                # log(f"! Ошибка создания новости ('{news_data['title']}'): {e}")
         self.db.connection.commit()
 
     def close(self):

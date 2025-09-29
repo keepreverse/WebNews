@@ -3,10 +3,9 @@ import json
 
 url = 'http://127.0.0.1:5000/api/auth/register'
 data = {
-    "login": "hacker_user",
-    "password": "hacker_pass",
-    "nickname": "Я_Хакер",
-    "user_role": "Administrator"  # Пытаемся передать лишнее поле
+    "login": "123",
+    "password": "12345",
+    "nickname": "VONEQUE"
 }
 
 resp = requests.post(url, json=data)
